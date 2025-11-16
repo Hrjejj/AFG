@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a Little Something...</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* A few custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffafb;
+        }
+
+        .font-cursive {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-button.active {
+            background-color: #ec4899;
+            color: white;
+        }
+
+        /* --- Slideshow Styles (NEW) --- */
+        .slide {
+            display: none; /* Hide all slides by default */
+            animation: fadeEffect 1.5s; /* Add fade animation */
+        }
+
+        /* The fade animation */
+        @keyframes fadeEffect {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="min-h-screen max-w-4xl mx-auto p-4 md:p-8 flex flex-col">
+        
+        <nav class="w-full bg-white rounded-lg shadow-md mb-8">
+            <ul class="flex flex-wrap justify-center p-2 md:p-4 gap-2">
+                <li><button onclick="showPage('home', this)" class="nav-button active px-4 py-2 rounded-lg font-medium text-gray-700 hover:bg-pink-100 transition duration-300">Home</button></li>
+                <li><button onclick="showPage('noticed', this)" class="nav-button px-4 py-2 rounded-lg font-medium text-gray-700 hover:bg-pink-100 transition duration-300">Little Things</button></li>
+                <li><button onclick="showPage('smile', this)" class="nav-button px-4 py-2 rounded-lg font-medium text-gray-700 hover:bg-pink-100 transition duration-300">Reasons to Smile</button></li>
+                <li><button onclick="showPage('next', this)" class="nav-button px-4 py-2 rounded-lg font-medium text-gray-700 hover:bg-pink-100 transition duration-300">What's Next?</button></li>
+            </ul>
+        </nav>
+
+        <main class="flex-grow bg-white rounded-lg shadow-xl p-6 md:p-12 overflow-hidden">
+
+            <div id="home" class="page-content">
+                <h1 class="font-cursive text-5xl md:text-7xl text-pink-500 text-center mb-6">Hey Archita,</h1>
+                
+                <p class="text-xl md:text-2xl text-center text-gray-600 mb-8">
+                    I was thinking about you... so I made this.
+                </p>
+                
+                <div class="slideshow-container relative max-w-lg mx-auto mb-8 rounded-lg shadow-md overflow-hidden">
+                    
+                    <div class="slide">
+                        <img src="1.jpeg" 
+                             onerror="this.src='1https://placehold.co/500x300/fecdd3/ec4899?text=Image+1'"
+                             alt="A cute graphic 1"
+                             class="w-full h-auto block">
+                    </div>
+
+                    <div class="slide">
+                        <img src="2.jpeg" 
+                             onerror="this.src='https://placehold.co/500x300/fbcfe8/db2777?text=Image+2'"
+                             alt="A cute graphic 2"
+                             class="w-full h-auto block">
+                    </div>
+
+                    <div class="slide">
+                        <img src="3.jpeg" 
+                             onerror="this.src='https://placehold.co/500x300/fce7f3/9d174d?text=Image+3'"
+                             alt="A cute graphic 3"
+                             class="w-full h-auto block">
+                    </div>
+
+                </div>
+                <p class="text-lg text-center text-gray-700">
+                    Just a small, silly way to show you you're on my mind.
+                    <br>
+                    Click through the tabs to see...
+                </p>
+            </div>
+
+            <div id="noticed" class="page-content">
+                <h2 class="font-cursive text-4xl md:text-5xl text-pink-500 text-center mb-8">A Few Things I've Noticed...</h2>
+                <ul class="space-y-6 list-none pl-0">
+                    
+                    <li class="bg-pink-50 p-6 rounded-lg shadow-sm flex items-start gap-4">
+                        <span class="text-2xl pt-1">💖</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-pink-800 mb-1">The Way You Laugh</h3>
+                            <p class="text-gray-700">
+                                Especially when you're really amused by something silly I do or say. 
+                                It's genuinely my favorite sound.
+                            </p>
+                        </div>
+                    </li>
+                    
+                    <li class="bg-pink-50 p-6 rounded-lg shadow-sm flex items-start gap-4">
+                        <span class="text-2xl pt-1">✨</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-pink-800 mb-1">How Smart You Are</h3>
+                            <p class="text-gray-700">
+                                Well your brain is empty but the way you explain things makes everything so much interesting.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="bg-pink-50 p-6 rounded-lg shadow-sm flex items-start gap-4">
+                        <span class="text-2xl pt-1">🌸</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-pink-800 mb-1">That One Time...</h3>
+                            <p class="text-gray-700">
+                                I still think about when I rejected you. 
+                                It was perfect 😂
+                            </p>
+                        </div>
+                    </li>
+                    
+                </ul>
+            </div>
+
+            <div id="smile" class="page-content">
+                <h2 class="font-cursive text-4xl md:text-5xl text-pink-500 text-center mb-8">This is Me, Thinking About...</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <img src="chat.jpeg" 
+                             onerror="this.src='https://placehold.co/400x250/fbcfe8/a21caf?text=Our+Conversations'"
+                             alt="Talking" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl text-pink-800 mb-2">Our Conversations</h3>
+                            <p class="text-gray-700">...and how they can go on for hours without me even noticing. They're the best part of my day.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <img src="ino.jpeg" 
+                             onerror="this.src='https://placehold.co/400x250/f5d0fe/86198f?text=Your+Innocence'"
+                             alt="Kindness" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl text-pink-800 mb-2">Your Innocence</h3>
+                            <p class="text-gray-700">...and the way you make me feel at home. It’s really special.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div id="next" class="page-content">
+                <h2 class="font-cursive text-4xl md:text-5xl text-pink-500 text-center mb-8">What's Next?</h2>
+                
+                <div class="text-center">
+                    <img src="last.jpg" 
+                         onerror="this.src='https://placehold.co/500x300/fce7ff/db2777?text=Adventure...?'"
+                         alt="A cute graphic of a path" 
+                         class="rounded-lg shadow-md mx-auto max-w-full h-auto mb-8">
+                </div>
+                
+                <p class="text-xl text-center text-gray-700 mb-6">
+                    To be honest, I'm just really, really enjoying getting to know you.
+                </p>
+                <p class="text-xl text-center text-gray-700 font-medium">
+                    And I'm pretty excited for more of... well, all of it.
+                </p>
+                
+                <p class="text-2xl text-center mt-10 text-pink-600 font-semibold">
+                    More laughs? More adventures? More late-night talks?
+                    <br>...Yes, please.
+                </p>
+            </div>
+
+        </main>
+
+        <footer class="text-center p-6 text-gray-500 mt-8">
+            <p>Made with 💖 by Aritra</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get all the page content divs
+        const pages = document.querySelectorAll('.page-content');
+        // Get all the navigation buttons
+        const navButtons = document.querySelectorAll('.nav-button');
+
+        function showPage(pageId, clickedButton) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Remove 'active' class from all buttons
+            navButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show the selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.style.display = 'block';
+            }
+            
+            // Add 'active' class to the clicked button
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+        }
+
+        // --- Slideshow Logic (NEW) ---
+        let slideIndex = 0;
+
+        function startSlideshow() {
+            // Find slides ONLY within the 'home' page
+            let slides = document.querySelectorAll('#home .slide');
+            
+            if (slides.length === 0) return; // No slides, do nothing
+
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.style.display = 'none';
+            });
+
+            // Increment index and loop
+            slideIndex++;
+            if (slideIndex > slides.length) {
+                slideIndex = 1;
+            }
+
+            // Display the correct slide
+            slides[slideIndex - 1].style.display = 'block';
+
+            // Call this function again after 3 seconds (3000ms)
+            setTimeout(startSlideshow, 3000); 
+        }
+        // --- End Slideshow Logic ---
+
+
+        // Show the home page by default when the site loads
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home', document.querySelector('.nav-button'));
+            
+            // Start the slideshow (NEW)
+            startSlideshow();
+        });
+    </script>
+
+</body>
+</html>
